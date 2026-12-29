@@ -7,3 +7,6 @@ for(const name of ['agent-lab','process-dna','cortex','darwins-playground','delh
 for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert(html.includes('id="'+id+'"'))
 for(const file of ['style.css','field.js'])assert(fs.existsSync(file))
 new Function(fs.readFileSync('field.js','utf8'))
+assert.equal(html.match(/<details>/g).length,5)
+assert.equal(html.split('https://www.linkedin.com/in/leeonpassi/').length-1,2)
+for(const repo of ['smart-claims-lab','ornativa-flowise','agentic-ai-course','loan-underwriting-copilot'])assert(html.includes('github.com/leeonpassi/'+repo))

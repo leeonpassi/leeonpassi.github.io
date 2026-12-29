@@ -20,13 +20,23 @@ function draw(){
   }
  }
 }
-function animate(){angle+=.012;draw();handle=requestAnimationFrame(animate)}
+let visible=true,previous
+function animate(time){
+ if(previous===undefined||time-previous>=32){
+   angle+=previous===undefined?0:Math.min(time-previous,100)*.00072
+   previous=time
+   draw()
+ }
+ handle=requestAnimationFrame(animate)
+}
 function sync(){
  cancelAnimationFrame(handle)
  motion.textContent=active?'Pause':'Play'
- if(active&&!document.hidden)animate()
+ previous=undefined
+ if(active&&!document.hidden&&visible)handle=requestAnimationFrame(animate)
  else draw()
 }
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
 new ResizeObserver(()=>{canvas.width=Math.min(1200,canvas.clientWidth*2);canvas.height=canvas.width/1.18;draw()}).observe(canvas)
 canvas.onpointermove=e=>{if(active)tilt=.32+e.offsetY/canvas.clientHeight}
 motion.onclick=()=>{active=!active;sync()}
